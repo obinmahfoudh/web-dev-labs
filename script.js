@@ -1,9 +1,16 @@
 // Console test 
+/**
 const name = "Ada";
 let labsCompleted = 6;
 let isEnrolled = false;
 labsCompleted = labsCompleted + 1;
 console.log(`${name} has completed ${labsCompleted} labs.`);
+*/
+
+// Dark mode settings
+if (localStorage.getItem("theme") === "dark") {
+    document.body.classList.add("dark");
+}
 
 // Like button stuff
 const likeBtn = document.querySelector("#like-btn");
@@ -11,17 +18,17 @@ const likeCount = document.querySelector("#like-count");
 const likeMessage = document.querySelector("#like-message");
 
 const LikeCounter = {
-    likes: 0,
+    likes: Number(localStorage.getItem("likes")) || 0,
     increment() {
         this.likes = this.likes + 1;
-        this.render();
+        localStorage.setItem("likes", this.likes);
         this.updateLikeDisplay();
     },
     render() {
-        likeCount.textContent = `${this.likes} likes`;
+        likeCount.textContent = `${this.likes} likes`
     },
     updateLikeDisplay() {
-        likeCount.textContent = `${this.likes} likes`;
+        this.render()
         if (this.likes >= 10) {
         likeMessage.textContent = "Wow, thanks for all the likes!";
         } else if (this.likes >= 5) {
@@ -31,6 +38,8 @@ const LikeCounter = {
         }
     }
 }
+
+LikeCounter.updateLikeDisplay()
 
 if (likeBtn) {
     likeBtn.addEventListener("click", function() {
@@ -45,6 +54,8 @@ if (likeBtn) {
 const themeBtn = document.querySelector("#theme-btn");
 themeBtn.addEventListener("click", function() {
     document.body.classList.toggle("dark");
+    const isDark = document.body.classList.contains("dark");
+    localStorage.setItem("theme", isDark ? "dark" : "light");
 });
 
 // Make list
@@ -56,6 +67,24 @@ goals.forEach(function(goal) {
     goalsList.appendChild(item);
 });
 
+const locationBtn = document.querySelector("#location-btn");
+const locationDisplay = document.querySelector("#location-display");
+locationBtn.addEventListener("click", function() {
+    if (!("geolocation" in navigator)) {
+        locationDisplay.textContent =
+        "Geolocation isn't supported.";
+        return;
+    }
+    navigator.geolocation.getCurrentPosition(function(position) {
+        const lat = position.coords.latitude.toFixed(2);
+        const lon = position.coords.longitude.toFixed(2);
+        locationDisplay.textContent = `You're near ${lat}, ${lon}`;
+    }, function(error) {
+        locationDisplay.textContent =
+        "Location access was denied.";
+        console.warn(error);
+    });
+})
 
 function getGreetingAfterDelay() {
     return new Promise(function(resolve) {
