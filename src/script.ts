@@ -81,6 +81,8 @@ interface UserLocation{
     longitude: number;
     accuracy?: number;
 }
+type PartialLocation = Partial<UserLocation>;
+type FixedLocation = Readonly<Required<UserLocation>>;
 
 const locationBtn = document.querySelector("#location-btn");
 const locationDisplay = document.querySelector("#location-display");
@@ -101,6 +103,23 @@ locationBtn!.addEventListener("click", function() {
         }, function(error){});
     })
 
+function demoPartialLocation(): void{
+    const empty: PartialLocation= {};
+    console.log(empty);
+    console.log("PartialLocation with no properties at all is valid: {}");
+}
+function demoFixedLocation(): void {
+    const fixed: FixedLocation= {
+        latitude: 41.88,
+        longitude: -87.63,
+        accuracy: 10,
+    };
+    //fixed.latitude= 50;
+    console.log(fixed);
+    console.log("FixedLocation value (read-only, all three properties guaranteed present): 41.88 -87.63 10");
+}
+demoPartialLocation();
+demoFixedLocation();
 // async greeting
 function getGreetingAfterDelay() {
     return new Promise(function(resolve) {
