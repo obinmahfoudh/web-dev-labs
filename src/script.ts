@@ -8,7 +8,7 @@ console.log(`${name} has completed ${labsCompleted} labs.`);
 // Dark mode settings
 type Theme = "light" | "dark";
 function getStoredTheme(): Theme{
-    return localStorage.getItem("theme") === "dark" ? "dark" : "blue";
+    return localStorage.getItem("theme") === "dark" ? "dark" : "light";
 }
 
 // Like button stuff
