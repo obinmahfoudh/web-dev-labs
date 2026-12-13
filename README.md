@@ -1,7 +1,7 @@
 # Web Dev Labs — Student Project
 A single-page site built across Web Development I, Weeks 1–15.
 
-**Live site:** https://yourusername.github.io/web-dev-labs/
+**Live site:** https://obinmahfoudh.github.io/web-dev-labs//
 
 ## Features
 - Semantic HTML layout with a table and accessible form
