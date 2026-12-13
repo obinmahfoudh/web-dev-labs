@@ -3,11 +3,12 @@ body {
     box-sizing: border-box;
     font-family: Arial, sans-serif;
     color: #222;
+    background-color: #ffffff;
     max-width: 700px;
     margin: 40px auto;
 }
 h1 {
-    color: #0f9488;
+    color: #0d7a70;
 }
 
 
@@ -18,7 +19,7 @@ h1 {
 }
 header {
     padding: 24px;
-    background-color: #0f9488;
+    background-color: #0d7a70;
     color: white;
     margin-bottom: 16px;
 }
@@ -40,7 +41,7 @@ header h1 {
     padding: 12px;
 }
 #main-nav a:hover {
-    background-color: #14b8a6;
+    background-color: #0f766e;
 }
 
 table {
@@ -53,6 +54,7 @@ th, td {
 }
 thead {
     background-color: #e6f7f4;
+    color: #222
 }
 input, textarea, select {
     display: block;
@@ -112,4 +114,18 @@ h1 {
 body.dark {
     background-color: #111827;
     color: #f1f5f9;
+}
+body.dark a {
+    color: #5eead4;
+}
+
+/* Keep navigation links white */
+body.dark #main-nav a {
+    color: white;
+}
+/* Set image width and height */
+.image-wrap img {
+    width: 100%;
+    max-width: 450px;
+    height: auto;
 }
